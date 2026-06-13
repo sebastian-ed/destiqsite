@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DestinoData | Inteligencia turística aplicada</title>
+  <meta name="description" content="Artículos, informes y herramientas sobre turismo, datos, inteligencia turística y análisis de destinos.">
+  <meta property="og:title" content="DestinoData | Inteligencia turística aplicada">
+  <meta property="og:description" content="Datos, análisis e inteligencia para pensar mejor el turismo.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,500;8..60,650;8..60,800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg sticky-top dd-navbar">
+    <div class="container-wide container px-3">
+      <a class="navbar-brand" href="index.html" data-site-name>DestinoData</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-controls="navMain" aria-expanded="false" aria-label="Abrir navegación">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="#articulos">Artículos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#herramientas">Herramientas</a></li>
+          <li class="nav-item"><a class="nav-link" href="#sobre-mi">Sobre mí</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+          <li class="nav-item"><a class="btn btn-dd-outline btn-dd-sm ms-lg-2" href="admin.html">Admin</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="dd-hero">
+    <div class="container-wide container px-3">
+      <div class="eyebrow" data-site-tagline>Inteligencia turística aplicada</div>
+      <h1 class="hero-title" data-hero-title>Datos, análisis e inteligencia para pensar mejor el turismo</h1>
+      <p class="hero-subtitle" data-hero-subtitle>Artículos, informes y herramientas para transformar información turística en decisiones concretas.</p>
+      <div class="d-flex flex-wrap gap-2 mt-4">
+        <a class="btn btn-dd" href="#articulos" data-primary-cta>Leer artículos</a>
+        <a class="btn btn-dd-outline" href="#herramientas" data-secondary-cta>Ver herramientas</a>
+      </div>
+      <div class="row g-4 mt-5" id="statsRow">
+        <div class="col-6 col-lg-3"><div class="stat-card"><div class="stat-value" data-stat-articles>—</div><div class="stat-label">Artículos publicados</div></div></div>
+        <div class="col-6 col-lg-3"><div class="stat-card"><div class="stat-value" data-stat-tools>—</div><div class="stat-label">Herramientas y prototipos</div></div></div>
+        <div class="col-6 col-lg-3"><div class="stat-card"><div class="stat-value">1</div><div class="stat-label">Publicación semanal objetivo</div></div></div>
+        <div class="col-6 col-lg-3"><div class="stat-card"><div class="stat-value">100%</div><div class="stat-label">Foco en turismo + datos</div></div></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section-pad" id="destacado">
+      <div class="container-wide container px-3">
+        <div class="d-flex align-items-end justify-content-between gap-3 mb-4">
+          <div>
+            <div class="eyebrow">Publicación destacada</div>
+            <h2 class="section-title mb-0">Lectura principal</h2>
+          </div>
+        </div>
+        <div id="featuredArticle"></div>
+      </div>
+    </section>
+
+    <section class="section-pad pt-0" id="articulos">
+      <div class="container-wide container px-3">
+        <div class="row align-items-end g-3 mb-4">
+          <div class="col-lg-7">
+            <div class="eyebrow">Biblioteca editorial</div>
+            <h2 class="section-title mb-2">Artículos e informes</h2>
+            <p class="section-lead mb-0">Un archivo vivo de análisis sobre datos turísticos, indicadores, destinos, herramientas y gestión.</p>
+          </div>
+          <div class="col-lg-5">
+            <div class="filters-bar row g-2">
+              <div class="col-12 col-md-7"><input class="form-control" id="searchArticles" type="search" placeholder="Buscar por tema, destino, indicador…"></div>
+              <div class="col-12 col-md-5"><select class="form-select" id="categoryFilter"><option value="">Todas las categorías</option></select></div>
+            </div>
+          </div>
+        </div>
+        <div class="row g-4" id="articlesGrid"></div>
+      </div>
+    </section>
+
+    <section class="section-pad" id="herramientas">
+      <div class="container-wide container px-3">
+        <div class="row align-items-end g-3 mb-4">
+          <div class="col-lg-8">
+            <div class="eyebrow">Portfolio operativo</div>
+            <h2 class="section-title mb-2">Herramientas, visualizadores y prototipos</h2>
+            <p class="section-lead mb-0">Aplicaciones propias para convertir datos y relevamientos turísticos en evidencia accionable.</p>
+          </div>
+        </div>
+        <div class="row g-4" id="toolsGrid"></div>
+      </div>
+    </section>
+
+    <section class="section-pad" id="sobre-mi">
+      <div class="container-wide container px-3">
+        <div class="about-box">
+          <div class="row g-4 align-items-center">
+            <div class="col-lg-5">
+              <div class="eyebrow">Perfil profesional</div>
+              <h2 class="section-title mb-0" data-about-title>Sobre este espacio</h2>
+            </div>
+            <div class="col-lg-7">
+              <p class="section-lead mb-3" data-about-text>Un laboratorio editorial y profesional sobre turismo, datos, observatorios, tableros, encuestas e inteligencia aplicada a destinos.</p>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="kicker">Turismo</span>
+                <span class="kicker">Datos</span>
+                <span class="kicker">Indicadores</span>
+                <span class="kicker">Observatorios</span>
+                <span class="kicker">Gestión de destinos</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad pt-0" id="contacto">
+      <div class="container-wide container px-3">
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <div class="eyebrow">Contacto</div>
+            <h2 class="section-title mb-3">Conectemos conocimiento con proyectos concretos</h2>
+            <p class="section-lead">Para consultoría, tableros, observatorios, informes o colaboraciones editoriales.</p>
+            <p class="mb-1"><strong>Email:</strong> <a data-contact-email href="mailto:tu-email@dominio.com">tu-email@dominio.com</a></p>
+            <p class="mb-0"><a data-linkedin class="d-none" target="_blank" rel="noopener">LinkedIn</a></p>
+          </div>
+          <div class="col-lg-6">
+            <form class="admin-card" id="leadForm">
+              <div class="row g-3">
+                <div class="col-md-6"><label class="form-label">Nombre</label><input class="form-control" name="name" autocomplete="name"></div>
+                <div class="col-md-6"><label class="form-label">Email</label><input class="form-control" name="email" type="email" autocomplete="email" required></div>
+                <div class="col-12"><label class="form-label">Mensaje</label><textarea class="form-control" name="message" rows="4" placeholder="Contame brevemente qué estás buscando"></textarea></div>
+                <div class="col-12"><button class="btn btn-dd" type="submit">Enviar consulta</button></div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container-wide container px-3 d-flex flex-column flex-md-row justify-content-between gap-2">
+      <div><strong data-site-name>DestinoData</strong> · <span data-footer-text>Análisis turístico independiente, con foco en datos, gestión e innovación pública-privada.</span></div>
+      <div><a href="admin.html">Administrar</a></div>
+    </div>
+  </footer>
+
+  <div id="toastContainer"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/db.js"></script>
+  <script src="assets/js/public.js"></script>
+</body>
+</html>
