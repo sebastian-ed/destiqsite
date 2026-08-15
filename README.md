@@ -180,3 +180,37 @@ Publicar una vez por semana con líneas fijas:
 4. Opinión técnica sobre gestión turística basada en datos.
 
 La clave comercial no es publicar mucho. Es publicar con consistencia, criterio y evidencia.
+
+---
+
+## Actualización visual 2026
+
+Se incorporó una nueva capa visual en `assets/css/styles.css` sin cambiar la lógica de datos ni los flujos existentes. La interfaz mantiene Bootstrap 5.3 y conserva los mismos IDs, formularios, filtros, panel administrativo y scripts JavaScript.
+
+Cambios principales:
+
+- identidad azul marino / azul institucional;
+- hero oscuro con mayor jerarquía editorial;
+- franja de métricas inspirada en un observatorio de datos;
+- tipografía sans-serif más limpia;
+- cards, filtros y formularios con menor ruido visual;
+- footer institucional oscuro;
+- mejoras responsive específicas para tablet y celular;
+- actualización visual también aplicada al admin sin modificar sus funciones.
+
+## Keep-alive de Supabase Free
+
+Se agregó `supabase/keepalive.sql`.
+
+La solución elegida **no crea registros diarios ni ensucia las tablas**. En cambio, programa con Supabase Cron una lectura HTTP muy pequeña contra la Data API cuatro veces al día. Es una alternativa más limpia porque genera una solicitud real a la base y no mezcla datos técnicos con información editorial.
+
+### Activación
+
+1. Abrir el proyecto en Supabase.
+2. Ir a **SQL Editor**.
+3. Ejecutar completo `supabase/keepalive.sql` una sola vez.
+4. Verificar que aparezca el job `destiq-keepalive`.
+
+El script utiliza solamente la `publishable/anon key`, que ya es pública en el frontend. **Nunca reemplazarla por la `service_role` key.**
+
+> Importante: en el plan Free, Supabase conserva el criterio de pausado por baja actividad. Este keep-alive está diseñado para generar actividad periódica, pero la única garantía contractual de que un proyecto no se pause es utilizar un plan pago.

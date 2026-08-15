@@ -5,11 +5,11 @@
 
   const fallbackCover = 'data:image/svg+xml;utf8,' + encodeURIComponent(`
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
-      <rect width="1200" height="675" fill="#e8e2d6"/>
-      <path d="M160 505 C340 390 450 425 600 310 C745 200 845 235 1040 130" fill="none" stroke="#254d45" stroke-width="16" stroke-linecap="round"/>
-      <circle cx="330" cy="330" r="84" fill="#254d45" opacity=".18"/>
-      <text x="92" y="112" font-family="Georgia" font-size="54" fill="#1e2524">DestinoData</text>
-      <text x="92" y="170" font-family="Arial" font-size="26" fill="#68716f">Inteligencia turística aplicada</text>
+      <rect width="1200" height="675" fill="#e8f0f8"/>
+      <path d="M160 505 C340 390 450 425 600 310 C745 200 845 235 1040 130" fill="none" stroke="#2b66a5" stroke-width="16" stroke-linecap="round"/>
+      <circle cx="330" cy="330" r="84" fill="#2b66a5" opacity=".16"/>
+      <text x="92" y="112" font-family="Georgia" font-size="54" fill="#0c1f45">DestinoData</text>
+      <text x="92" y="170" font-family="Arial" font-size="26" fill="#5f6f85">Inteligencia turística aplicada</text>
     </svg>`);
 
   function applySettings(settings) {

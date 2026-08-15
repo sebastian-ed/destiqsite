@@ -312,3 +312,402 @@ img { max-width: 100%; height: auto; }
   .article-header { padding: 3.5rem 0 1.5rem; }
   .article-body { font-size: 1.08rem; }
 }
+
+/* ============================================================
+   DestIQ visual refresh · 2026
+   Mantiene Bootstrap, estructura HTML y lógica existente.
+   Objetivo: estética de observatorio / inteligencia turística.
+   ============================================================ */
+:root {
+  --dd-bg: #f7f9fc;
+  --dd-paper: #ffffff;
+  --dd-paper-soft: #f2f6fb;
+  --dd-ink: #0c1f45;
+  --dd-muted: #5f6f85;
+  --dd-line: #d9e1eb;
+  --dd-accent: #2b66a5;
+  --dd-accent-2: #4b89c8;
+  --dd-navy: #0c1e43;
+  --dd-navy-2: #102954;
+  --dd-danger: #a53636;
+  --dd-success: #257a58;
+  --dd-shadow: 0 18px 48px rgba(12, 31, 69, .10);
+  --dd-radius: 10px;
+  --dd-radius-sm: 8px;
+  --dd-max: 1180px;
+}
+
+body {
+  background: var(--dd-bg);
+  color: var(--dd-ink);
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+h1, h2, h3, h4, h5, .serif,
+.navbar-brand,
+.admin-brand {
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: -.035em;
+}
+
+a { color: var(--dd-accent); }
+a:hover { color: #164f8c; }
+
+/* Navbar blanca, sobria y editorial */
+.dd-navbar {
+  background: rgba(255, 255, 255, .97);
+  border-bottom: 1px solid #e3e9f1;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 1px 0 rgba(12, 31, 69, .02);
+}
+
+.dd-navbar .container { min-height: 64px; }
+.navbar-brand {
+  color: var(--dd-navy);
+  font-size: 1.28rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+.navbar-brand:hover { color: var(--dd-navy); }
+.nav-link {
+  color: #33445e;
+  font-weight: 650;
+  font-size: .92rem;
+}
+.nav-link:hover,
+.nav-link.active { color: var(--dd-accent); }
+
+/* Botones más institucionales, menos “app SaaS” */
+.btn-dd,
+.btn-dd-outline {
+  border-radius: 7px;
+  font-weight: 700;
+  padding: .72rem 1rem;
+  box-shadow: none;
+}
+.btn-dd {
+  border-color: var(--dd-accent);
+  background: var(--dd-accent);
+}
+.btn-dd:hover {
+  background: #1f568e;
+  border-color: #1f568e;
+}
+.btn-dd-outline {
+  border-color: #b9c8da;
+  background: #fff;
+  color: var(--dd-navy);
+}
+.btn-dd-outline:hover {
+  border-color: var(--dd-accent);
+  background: #f6f9fd;
+  color: var(--dd-accent);
+}
+.btn-dd-sm { padding: .42rem .72rem; font-size: .84rem; }
+
+/* Hero: bloque oscuro inspirado en un observatorio de destinos.
+   Se evita depender de una foto externa para que el sitio no se rompa
+   por hotlinking/licencias; la profundidad se construye con capas CSS. */
+.dd-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff;
+  padding: clamp(4.7rem, 8vw, 7.3rem) 0 2.5rem;
+  border-bottom: 0;
+  background:
+    radial-gradient(circle at 79% 24%, rgba(67, 128, 190, .24), transparent 0 23%),
+    radial-gradient(circle at 88% 79%, rgba(37, 86, 143, .30), transparent 0 31%),
+    linear-gradient(112deg, #0b1d40 0%, #102a55 57%, #0a1936 100%);
+}
+.dd-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  opacity: .25;
+  background-image:
+    linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(to left, #000 0%, rgba(0,0,0,.85) 45%, transparent 82%);
+}
+.dd-hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: min(56vw, 760px);
+  aspect-ratio: 1.75;
+  right: -7vw;
+  bottom: 1rem;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 55% 45% 0 0 / 72% 55% 0 0;
+  transform: rotate(-7deg);
+  box-shadow:
+    -80px -32px 0 -1px rgba(73, 132, 192, .06),
+    -155px -68px 0 -1px rgba(73, 132, 192, .045),
+    -235px -104px 0 -1px rgba(73, 132, 192, .03);
+}
+
+.dd-hero .eyebrow {
+  color: #8fc0ef;
+  font-size: .73rem;
+  letter-spacing: .16em;
+}
+.hero-title {
+  max-width: 860px;
+  margin: 1rem 0 1.15rem;
+  color: #fff;
+  font-size: clamp(2.55rem, 5.6vw, 4.9rem);
+  line-height: 1.04;
+  font-weight: 500;
+  letter-spacing: -.048em;
+}
+.hero-subtitle {
+  max-width: 790px;
+  color: rgba(255,255,255,.82);
+  font-size: clamp(1rem, 1.65vw, 1.2rem);
+  line-height: 1.65;
+}
+.dd-hero .btn-dd {
+  background: #fff;
+  border-color: #fff;
+  color: var(--dd-navy);
+}
+.dd-hero .btn-dd:hover {
+  background: #eef4fb;
+  border-color: #eef4fb;
+  color: var(--dd-navy);
+}
+.dd-hero .btn-dd-outline {
+  background: rgba(9, 26, 57, .28);
+  border-color: rgba(255,255,255,.72);
+  color: #fff;
+}
+.dd-hero .btn-dd-outline:hover {
+  background: rgba(255,255,255,.10);
+  border-color: #fff;
+  color: #fff;
+}
+
+/* El bloque de métricas funciona visualmente como la franja de pilares
+   debajo del hero del ejemplo de referencia. */
+#statsRow {
+  position: relative;
+  margin-top: clamp(3.2rem, 6vw, 5.6rem) !important;
+  margin-bottom: -2.5rem;
+  padding: 1.05rem .45rem;
+  background: #fff;
+  border: 1px solid #dce4ee;
+  box-shadow: 0 14px 36px rgba(7, 24, 54, .12);
+}
+#statsRow > [class*="col-"] { padding-top: .4rem; padding-bottom: .4rem; }
+.stat-card {
+  min-height: 82px;
+  padding: .25rem 1rem .25rem 1.05rem;
+  border-top: 0;
+  border-left: 3px solid var(--dd-accent);
+}
+.stat-value {
+  color: var(--dd-navy);
+  font-size: 1.38rem;
+  line-height: 1.1;
+  font-weight: 800;
+}
+.stat-label {
+  margin-top: .45rem;
+  color: #65758b;
+  font-size: .82rem;
+  line-height: 1.35;
+}
+
+/* Secciones */
+main { background: var(--dd-bg); }
+.section-pad { padding: clamp(4rem, 7vw, 6rem) 0; }
+#destacado { padding-top: clamp(5.7rem, 9vw, 7.6rem); }
+section:nth-of-type(even) { background: #fff; }
+.eyebrow {
+  color: var(--dd-accent);
+  font-size: .72rem;
+  letter-spacing: .15em;
+}
+.section-title {
+  color: var(--dd-navy);
+  font-size: clamp(1.85rem, 3.2vw, 2.9rem);
+  line-height: 1.08;
+  font-weight: 650;
+}
+.section-lead {
+  color: var(--dd-muted);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+/* Cards planas y claras: más lectura de informe, menos ecommerce */
+.card-dd,
+.about-box,
+.admin-card,
+.filters-bar {
+  border-color: var(--dd-line);
+  border-radius: var(--dd-radius);
+}
+.card-dd {
+  box-shadow: 0 7px 20px rgba(12, 31, 69, .045);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.card-dd:hover {
+  transform: translateY(-2px);
+  border-color: #c4d3e4;
+  box-shadow: var(--dd-shadow);
+}
+.card-img-cover,
+.card-img-tall { background: #dfe8f2; }
+.card-body { padding: 1.2rem 1.2rem 1.3rem; }
+.article-title { color: var(--dd-navy); }
+.article-title:hover { color: var(--dd-accent); }
+.meta { color: #68798e; }
+.kicker {
+  border: 0;
+  border-radius: 5px;
+  padding: .27rem .55rem;
+  color: #235f9f;
+  background: #eaf2fb;
+  letter-spacing: .025em;
+}
+.feature-card {
+  overflow: hidden;
+  border-left: 4px solid var(--dd-accent);
+}
+.feature-card .feature-content {
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+}
+.tool-card .tool-type { color: var(--dd-accent); }
+.about-box {
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(12,31,69,.04);
+}
+
+.filters-bar {
+  background: #fff;
+  padding: .7rem;
+  box-shadow: 0 5px 18px rgba(12,31,69,.035);
+}
+.form-control,
+.form-select {
+  border-color: #d6e0eb;
+  border-radius: 7px;
+  padding: .72rem .85rem;
+  color: var(--dd-navy);
+}
+.form-control::placeholder { color: #8b98aa; }
+.form-control:focus,
+.form-select:focus {
+  border-color: #6d9bc8;
+  box-shadow: 0 0 0 .2rem rgba(43, 102, 165, .11);
+}
+
+/* Contacto con fondo muy claro y formulario legible */
+#contacto { background: #f1f5fa; }
+#contacto .admin-card { box-shadow: 0 12px 30px rgba(12,31,69,.06); }
+
+/* Footer oscuro como cierre institucional */
+.footer {
+  padding: 2.7rem 0;
+  color: #c7d3e2;
+  border-top: 0;
+  background: var(--dd-navy);
+}
+.footer strong { color: #fff; }
+.footer a { color: #eef5fc; }
+.footer a:hover { color: #fff; }
+
+/* Artículos */
+.article-header {
+  padding: 4.6rem 0 2.2rem;
+  background: linear-gradient(180deg, #fff 0%, #f7f9fc 100%);
+}
+.article-header h1 {
+  color: var(--dd-navy);
+  font-family: Inter, system-ui, sans-serif;
+  font-size: clamp(2.2rem, 5vw, 4.5rem);
+  font-weight: 650;
+  line-height: 1.04;
+}
+.article-cover { border-radius: 10px; }
+.article-body {
+  color: #23334a;
+  font-family: "Source Serif 4", Georgia, serif;
+}
+.article-body h1,
+.article-body h2,
+.article-body h3 { color: var(--dd-navy); }
+.article-body blockquote {
+  border-left-color: var(--dd-accent);
+  background: #eef4fa;
+}
+.article-body code { background: #edf2f7; }
+
+/* Admin conserva sus flujos, pero comparte identidad visual */
+.admin-sidebar { background: var(--dd-navy); }
+.admin-nav button { border-radius: 7px; }
+.admin-nav button:hover,
+.admin-nav button.active { background: rgba(93, 152, 211, .18); }
+.admin-main { background: var(--dd-bg); }
+.admin-card { box-shadow: 0 4px 15px rgba(12,31,69,.035); }
+.login-card { box-shadow: 0 16px 40px rgba(12,31,69,.08); }
+.dd-empty {
+  border-style: solid;
+  border-color: #dce4ee;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--dd-muted);
+}
+.dd-toast { border-radius: 8px; background: var(--dd-navy); }
+
+@media (max-width: 991.98px) {
+  .dd-navbar .container { min-height: 58px; }
+  .navbar-collapse {
+    padding: .7rem 0 1rem;
+    border-top: 1px solid #e8edf3;
+  }
+  .dd-hero { padding-top: 4.8rem; }
+  #statsRow {
+    margin-bottom: -2rem;
+    margin-left: .1rem;
+    margin-right: .1rem;
+  }
+  .feature-card { grid-template-columns: 1fr; }
+  .feature-card .card-img-cover { min-height: 230px; }
+}
+
+@media (max-width: 767.98px) {
+  .hero-title { font-size: clamp(2.35rem, 10vw, 3.5rem); }
+  .hero-subtitle { font-size: 1rem; }
+  #statsRow {
+    padding: .85rem .25rem;
+    box-shadow: 0 10px 28px rgba(7,24,54,.11);
+  }
+  .stat-card { min-height: 74px; padding-left: .8rem; }
+  .stat-value { font-size: 1.18rem; }
+  .stat-label { font-size: .76rem; }
+}
+
+@media (max-width: 575.98px) {
+  .dd-hero { padding: 3.8rem 0 2.2rem; }
+  .dd-hero .d-flex .btn { flex: 1 1 100%; }
+  #statsRow {
+    margin-top: 2.8rem !important;
+    margin-bottom: -1.5rem;
+  }
+  #statsRow > [class*="col-"] { width: 100%; }
+  .stat-card {
+    min-height: auto;
+    padding: .6rem .8rem;
+  }
+  .section-pad { padding: 3.5rem 0; }
+  #destacado { padding-top: 5.1rem; }
+  .section-title { font-size: 1.9rem; }
+  .filters-bar { border-radius: 8px; }
+  .card-body { padding: 1rem; }
+  .article-header { padding: 3.3rem 0 1.6rem; }
+}
