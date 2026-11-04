@@ -204,6 +204,16 @@
                 <div class="col-md-8"><label class="form-label">Slug</label><input class="form-control" name="slug" id="articleSlug" value="${escapeHtml(a.slug || '')}" required></div>
                 <div class="col-md-4 d-flex align-items-end"><button class="btn btn-dd-outline w-100" type="button" id="slugBtn">Generar slug</button></div>
                 <div class="col-12"><label class="form-label">Bajada / excerpt</label><textarea class="form-control" name="excerpt" rows="3">${escapeHtml(a.excerpt || '')}</textarea></div>
+                <div class="col-12">
+                  <div class="article-import-box">
+                    <div class="d-flex flex-column flex-md-row justify-content-between gap-2 align-items-md-center mb-2">
+                      <div><strong>Importar artículo desde documento</strong><div class="mini-muted">Carga un DOC, DOCX o PDF y reconstruye párrafos, títulos, listas e imágenes dentro del editor actual.</div></div>
+                      <button class="btn btn-dd-outline btn-dd-sm flex-shrink-0" type="button" id="articleImportBtn">Importar documento</button>
+                    </div>
+                    <input class="form-control" type="file" id="articleImportFile" accept=".doc,.docx,.pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/pdf">
+                    <div class="mini-muted mt-2" id="articleImportStatus">El contenido importado mantiene el diseño de DestinoData; no copia estilos visuales propios del archivo.</div>
+                  </div>
+                </div>
                 <div class="col-12"><label class="form-label">Contenido en Markdown</label><textarea class="form-control editor-textarea" name="content_markdown" id="articleMarkdown" required>${escapeHtml(a.content_markdown || '')}</textarea></div>
               </div>
             </div>
@@ -248,6 +258,44 @@
     };
     updatePreview();
     $('#previewBtn').addEventListener('click', updatePreview);
+    $('#articleImportBtn').addEventListener('click', async () => {
+      const input = $('#articleImportFile');
+      const status = $('#articleImportStatus');
+      const file = input.files?.[0];
+      if (!file) return notify('Seleccioná un archivo DOC, DOCX o PDF.', 'danger');
+      const currentContent = $('#articleMarkdown').value.trim();
+      if (currentContent && !confirm('La importación reemplazará el contenido actual del editor. ¿Continuar?')) return;
+      const button = $('#articleImportBtn');
+      setBusy(button, true, 'Importando…');
+      status.classList.remove('text-danger', 'text-success');
+      try {
+        if (!window.DDArticleImport) throw new Error('No se pudo inicializar el importador de documentos.');
+        const result = await window.DDArticleImport.importArticleFile(file, {
+          onProgress: message => { status.textContent = message; }
+        });
+        $('#articleMarkdown').value = result.markdown || '';
+        const titleInput = $('#articleTitle');
+        const excerptInput = document.querySelector('#articleForm [name="excerpt"]');
+        if (!titleInput.value.trim() && result.title) titleInput.value = result.title;
+        if (!excerptInput.value.trim() && result.excerpt) excerptInput.value = result.excerpt;
+        if (!$('#articleSlug').value.trim() && titleInput.value.trim()) $('#articleSlug').value = slugify(titleInput.value);
+        updatePreview();
+        const details = [];
+        if (result.pageCount) details.push(`${result.pageCount} pág.`);
+        details.push(`${result.imageCount || 0} imágenes`);
+        status.textContent = `Importación completa · ${details.join(' · ')}`;
+        status.classList.add('text-success');
+        if (result.warnings?.length) console.warn('Advertencias de importación:', result.warnings);
+        notify('Documento importado al artículo.', 'success');
+      } catch (error) {
+        console.error(error);
+        status.textContent = error.message || 'No se pudo importar el documento.';
+        status.classList.add('text-danger');
+        notify(error.message || 'No se pudo importar el documento.', 'danger');
+      } finally {
+        setBusy(button, false);
+      }
+    });
     $('#articleMarkdown').addEventListener('input', () => {
       clearTimeout(window.__ddPreviewTimeout);
       window.__ddPreviewTimeout = setTimeout(updatePreview, 350);

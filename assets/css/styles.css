@@ -711,3 +711,27 @@ section:nth-of-type(even) { background: #fff; }
   .card-body { padding: 1rem; }
   .article-header { padding: 3.3rem 0 1.6rem; }
 }
+
+/* Importación editorial: se integra al editor existente sin alterar el layout general */
+.article-import-box {
+  border: 1px dashed #c7d3e3;
+  border-radius: 10px;
+  background: #f8fafc;
+  padding: 1rem;
+}
+.article-body .article-media {
+  margin: 2rem 0;
+}
+.article-body .article-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 760px;
+  object-fit: contain;
+  border-radius: 10px;
+  border: 1px solid var(--dd-line);
+  background: #fff;
+}
+.preview-box .article-media img {
+  max-height: 520px;
+}

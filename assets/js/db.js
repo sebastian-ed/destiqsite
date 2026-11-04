@@ -71,6 +71,12 @@
     lines.forEach(rawLine => {
       const line = rawLine.trim();
       if (!line) { closeLists(); closeQuote(); return; }
+      const imageMatch = line.match(/^!\[([^\]]*)\]\((https?:\/\/[^\s)]+)\)$/i);
+      if (imageMatch) {
+        closeLists(); closeQuote();
+        html += `<figure class="article-media"><img src="${imageMatch[2]}" alt="${imageMatch[1] || 'Imagen del artículo'}" loading="lazy" decoding="async"></figure>`;
+        return;
+      }
       if (line.startsWith('### ')) { closeLists(); closeQuote(); html += `<h3>${inline(line.slice(4))}</h3>`; return; }
       if (line.startsWith('## ')) { closeLists(); closeQuote(); html += `<h2>${inline(line.slice(3))}</h2>`; return; }
       if (line.startsWith('# ')) { closeLists(); closeQuote(); html += `<h1>${inline(line.slice(2))}</h1>`; return; }
